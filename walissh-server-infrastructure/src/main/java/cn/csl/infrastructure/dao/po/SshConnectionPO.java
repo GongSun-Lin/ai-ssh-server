@@ -1,0 +1,107 @@
+package cn.csl.infrastructure.dao.po;
+
+import cn.csl.infrastructure.dao.enums.AuthTypeEnum;
+import cn.csl.infrastructure.dao.enums.SshConnectionStatusEnum;
+import cn.csl.infrastructure.dao.enums.YesNoEnum;
+import cn.csl.types.enums.common.DeleteStatusEnum;
+import com.baomidou.mybatisplus.annotation.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.io.Serial;
+import java.io.Serializable;
+import java.time.LocalDateTime;
+
+/**
+ * SSH连接配置表
+ * @TableName ssh_connection
+ */
+@TableName(value ="ssh_connection")
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder(toBuilder = true)
+public class SshConnectionPO implements Serializable {
+    /**
+     * 自增主键
+     */
+    @TableId(type = IdType.ASSIGN_ID)
+    private Long id;
+
+    /**
+     * 连接唯一标识(UUID)
+     */
+    private String connectionId;
+
+    /**
+     * 连接名称
+     */
+    private String connectionName;
+
+    /**
+     * 主机地址
+     */
+    private String host;
+
+    /**
+     * 端口号
+     */
+    private int port;
+
+    /**
+     * 用户名
+     */
+    private String username;
+
+    /**
+     * 认证类型:1-密码,2-私钥
+     */
+    private AuthTypeEnum authType;
+
+    /**
+     * 密码(加密存储)
+     */
+    private String password;
+
+    /**
+     * 是否加密:0-否,1-是
+     */
+    private YesNoEnum encrypted;
+
+    /**
+     * 连接状态:0-未连接,1-已连接,2-连接中,3-连接失败
+     */
+    private SshConnectionStatusEnum status;
+
+    /**
+     * 用户ID
+     */
+    private String userId;
+
+    /**
+     * 创建时间
+     */
+    private LocalDateTime createdAt;
+
+    /**
+     * 更新时间
+     */
+    private LocalDateTime updatedAt;
+
+    /**
+     * 逻辑删除:0-未删除,1-已删除
+     */
+    @TableLogic
+    private DeleteStatusEnum deleted;
+
+    /**
+     * 私钥内容(加密存储)
+     */
+    private String privateKey;
+
+    @Serial
+    @TableField(exist = false)
+    private static final long serialVersionUID = 1L;
+}

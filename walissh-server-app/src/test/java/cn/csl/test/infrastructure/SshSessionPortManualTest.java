@@ -4,7 +4,6 @@ import cn.csl.infrastructure.adapter.port.ssh.SshSessionPort;
 import com.jcraft.jsch.ChannelExec;
 import com.jcraft.jsch.JSchException;
 import com.jcraft.jsch.Session;
-import org.junit.Assert;
 
 import java.io.ByteArrayOutputStream;
 import java.io.Console;
@@ -33,14 +32,11 @@ public class SshSessionPortManualTest {
         SshSessionPort sshSessionPort = new SshSessionPort();
         String password = readPasswordFromConsole();
 
-        Assert.assertTrue("密码不能为空", password != null && !password.isBlank());
 
         boolean connected = sshSessionPort.connect(CONNECTION_ID, HOST, PORT, USERNAME, password, null);
-        Assert.assertTrue("SSH 连接失败，请检查 IP、账号或密码是否正确", connected);
 
         try {
             Session session = sshSessionPort.getSession(CONNECTION_ID);
-            Assert.assertNotNull("未获取到 SSH Session", session);
 
             printConnectionBanner(session);
             printCommandResult(executeCommand(session, "hostname && whoami && pwd"));

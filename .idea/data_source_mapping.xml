@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="DataSourcePerFileMappings">
+    <file url="file://$PROJECT_DIR$/docs/dev-ops/mysql/sql/1-2-ssh-db.sql" value="285c3485-43b0-4c79-8b00-9d5e19896aec" />
     <file url="file://$PROJECT_DIR$/docs/dev-ops/mysql/sql/lasting-memory.sql" value="285c3485-43b0-4c79-8b00-9d5e19896aec" />
   </component>
 </project>

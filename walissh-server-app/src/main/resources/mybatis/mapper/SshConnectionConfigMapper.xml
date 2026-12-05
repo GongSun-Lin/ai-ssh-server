@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.csl.infrastructure.dao.SshConnectionConfigMapper">
+
+    <resultMap id="BaseResultMap" type="cn.csl.infrastructure.dao.po.SshConnectionConfigPO">
+            <id property="id" column="id" />
+            <result property="connectionId" column="connection_id" />
+            <result property="connectTimeout" column="connect_timeout" />
+            <result property="keepaliveInterval" column="keepalive_interval" />
+            <result property="startupCommand" column="startup_command" />
+            <result property="compression" column="compression" />
+            <result property="strictHostKeyCheck" column="strict_host_key_check" />
+            <result property="updatedAt" column="updated_at" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,connection_id,connect_timeout,keepalive_interval,startup_command,compression,
+        strict_host_key_check,updated_at,known_hosts
+    </sql>
+</mapper>
