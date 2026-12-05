@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.csl.infrastructure.dao.AdkSchemaMetadataMapper">
+
+    <resultMap id="BaseResultMap" type="cn.csl.infrastructure.dao.po.AdkSchemaMetadataPO">
+            <id property="metaKey" column="meta_key" />
+            <result property="metaValue" column="meta_value" />
+            <result property="updateTime" column="update_time" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        meta_key,meta_value,update_time
+    </sql>
+</mapper>

@@ -1,0 +1,105 @@
+ai:
+  agent:
+    config:
+      tables:
+        testAgent03:
+          app-name: testAgent03
+          agent:
+            agent-id: 100003
+            agent-name: 单一智能体
+            agent-desc: 单一智能体
+          module:
+            ai-api:
+              base-url: https://api.deepseek.com
+              api-key: ${DEEPSEEK_API_KEY}
+            chat-model:
+              model-name: deepseek-flash
+              # RAG 检索增强配置：
+              # - mode=none  ：不启用 RAG；
+              # - mode=tool  ：注册检索工具，由模型自行决定是否检索；
+              # - mode=always：不注册工具，每一轮用户提问前自动检索并注入系统提示词；
+              # - mode=hybrid：先预检索并注入上下文，资料不足时模型可调用补充检索工具。
+              # vector-store-name 对应 Spring 容器中的 VectorStore Bean 名称，
+              # 默认 Bean 由平台级 ai.rag.* 配置创建，名称为 agentKnowledgeVectorStore。
+              rag:
+                mode: hybrid
+                vector-store-name: agentKnowledgeVectorStore
+                # mode=tool 时使用的工具
+                tool-name: search_knowledge_base
+                tool-description: |
+                  检索企业知识库。当用户问题涉及公司制度、产品文档、FAQ、
+                  内部资料时，先调用本工具检索，再基于检索结果回答。
+                # 预检索参数（mode=always / hybrid）
+                top-k: 3
+                # bge-m3 的余弦相似度分布：相关片段通常在 0.60~0.80，0.7 会过滤掉部分正确结果
+                similarity-threshold: 0.6
+                max-content-length: 4000
+                # 补充检索参数（仅 mode=hybrid）
+                supplement-top-k: 8
+                # 小于 0 表示复用 similarity-threshold
+                supplement-similarity-threshold: -1
+                max-supplement-calls: 1
+                supplement-tool-name: search_knowledge_base_more
+                supplement-tool-description: |
+                  补充检索工具。仅当上方 <knowledge_base> 中的资料不足以回答问题时才调用；
+                  不要重复检索已经提供过的内容。
+              other-tool:
+                # 按会话隔离的工作区：./data/agent-workspaces/{agentId}/{userId}/{sessionId}
+                workspace-root: ./data/agent-workspaces
+                # 按用户隔离的长期记忆：./data/agent-memories/{agentId}/{userId}
+                memories-root: ./data/agent-memories
+                auto-memory-tool: true
+                file-system-tools: true
+                todo-write-tool: true
+                tool-call-listeners: true
+                glob-tool: true
+                grep-tool: true
+                list-directory-tool: true
+                shell-tool: true
+                # Shell 子进程默认继承 JVM 环境变量；开启后只保留 shell-environment 中显式配置的变量。
+                # 生产环境建议开启，并按目标操作系统保留 PATH/HOME/LANG 等命令执行必需变量。
+                shell-clean-environment: false
+                # 开启 cleanEnvironment 后取消下面注释，并按部署环境调整 PATH（Linux 示例）：
+                # shell-environment:
+                #   PATH: /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+                #   HOME: /tmp
+                #   LANG: C.UTF-8
+                # Claude 风格子代理：注册 Task/TaskOutput 工具，并自动提供主包内置的
+                # general-purpose / Explore / Plan / Bash 子代理。
+                subagent-tool: false
+                # 自定义子代理定义（classpath:/... 或绝对路径）；不配置则只用内置定义。
+                # subagent-definitions:
+                #   - classpath:/agent/my-researcher.md
+                # 子代理启动时预加载的 skills 目录。
+                # subagent-skills-directories:
+                #   - /agent/skills
+              tool-skills-list:
+                - type: resource
+                  path: /agent/skills
+              tool-mcp-list:
+                # 百度 AppBuilder 的 chatCompletions 工具声明了 model 可选参数，
+                # 但当前 appId 无该模型权限，大模型自动填充会导致 invalid_appId，这里调用前忽略。
+                - ignored-parameters:
+                    - model
+                  sse:
+                    name: baidu-search
+                    base-uri: https://appbuilder.baidu.com
+                    sse-endpoint: /v2/ai_search/mcp
+                    api-key: ${BAIDU_QIANFAN_KEY}
+                    api-key-location: header
+                    authorization-header-name: Authorization
+                    request-timeout: 50000
+                - local:
+                    name: myToolCallbackTest
+            agents:
+              - name: onlyAgent
+                description: 单一助手
+                instruction: |
+                  你是一个乐于助人的助手，请根据用户的问题给出详细的回答。
+              - name: test
+                instruction: xxx
+            runner:
+              agent-name: onlyAgent
+              plugin-name-list:
+                - myTestPlugin
+                - myLogPlugin

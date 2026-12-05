@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.csl.infrastructure.dao.AdkSessionMapper">
+
+    <resultMap id="BaseResultMap" type="cn.csl.infrastructure.dao.po.AdkSessionPO">
+            <id property="id" column="id" />
+            <result property="appName" column="app_name" />
+            <result property="userId" column="user_id" />
+            <result property="sessionId" column="session_id" />
+            <result property="title" column="title" />
+            <result property="titleSource" column="title_source" />
+            <result property="state" column="state" />
+            <result property="lastUpdateTimeMs" column="last_update_time_ms" />
+            <result property="nextEventSeq" column="next_event_seq" />
+            <result property="version" column="version" />
+            <result property="createTime" column="create_time" />
+            <result property="updateTime" column="update_time" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,app_name,user_id,session_id,title,title_source,last_update_time_ms,next_event_seq,
+        version,create_time,update_time,state
+    </sql>
+
+    <!-- 会话列表分页：adk_session 关联子查询 adk_event，多表查询写在 XML -->
+    <select id="selectSummaryPage" resultType="cn.csl.infrastructure.dao.po.AdkSessionSummaryPO">
+        select s.session_id,
+               s.title,
+               s.last_update_time_ms,
+               s.create_time,
+               (select count(*)
+                  from adk_event e
+                 where e.app_name = s.app_name
+                   and e.user_id = s.user_id
+                   and e.session_id = s.session_id) as event_count,
+               (select json_unquote(json_extract(e.event_json, '$.content.parts[0].text'))
+                  from adk_event e
+                 where e.app_name = s.app_name
+                   and e.user_id = s.user_id
+                   and e.session_id = s.session_id
+                   and e.author = 'user'
+                   and json_extract(e.event_json, '$.content.parts[0].text') is not null
+                 order by e.event_seq asc
+                 limit 1) as first_user_message,
+               (select json_unquote(json_extract(e.event_json, '$.content.parts[0].text'))
+                  from adk_event e
+                 where e.app_name = s.app_name
+                   and e.user_id = s.user_id
+                   and e.session_id = s.session_id
+                   and json_extract(e.event_json, '$.content.parts[0].text') is not null
+                 order by e.event_seq desc
+                 limit 1) as last_message
+        from adk_session s
+        where s.app_name = #{appName}
+          and s.user_id = #{userId}
+        <if test="keyword != null and keyword != ''">
+            and s.title like concat('%', #{keyword}, '%')
+        </if>
+        order by s.last_update_time_ms desc
+        limit #{offset}, #{pageSize}
+    </select>
+</mapper>

@@ -1,0 +1,1 @@
+docker stop spring-boot-init-3.5-ddd

@@ -1,0 +1,20 @@
+{
+  "cn.csl.types.annotation.RedisLock@key": {
+    "method": {
+      "parameters": true,
+      "parametersPrefix": ["p", "a"]
+    }
+  },
+  "cn.csl.types.annotation.RateLimit@key": {
+    "method": {
+      "parameters": true,
+      "parametersPrefix": ["p", "a"]
+    }
+  },
+  "cn.csl.types.annotation.CrawlerDetect@key": {
+    "method": {
+      "parameters": true,
+      "parametersPrefix": ["p", "a"]
+    }
+  }
+}

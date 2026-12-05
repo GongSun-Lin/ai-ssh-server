@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.csl.infrastructure.dao.UserMapper">
+    <resultMap id="BaseResultMap" type="cn.csl.infrastructure.dao.po.UserPO">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="account" column="account" jdbcType="VARCHAR"/>
+        <result property="password" column="password" jdbcType="VARCHAR"/>
+        <result property="userName" column="user_name" jdbcType="VARCHAR"/>
+        <result property="avatar" column="avatar" jdbcType="VARCHAR"/>
+        <result property="gender" column="gender" jdbcType="VARCHAR"/>
+        <result property="profile" column="profile" jdbcType="VARCHAR"/>
+        <result property="tags" column="tags" jdbcType="VARCHAR"/>
+        <result property="phone" column="phone" jdbcType="VARCHAR"/>
+        <result property="email" column="email" jdbcType="VARCHAR"/>
+        <result property="role" column="role" jdbcType="TINYINT"/>
+        <result property="status" column="status" jdbcType="TINYINT"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="lastLoginTime" column="last_login_time" jdbcType="TIMESTAMP"/>
+        <result property="lastLoginIp" column="last_login_ip" jdbcType="VARCHAR"/>
+        <result property="editTime" column="edit_time" jdbcType="TIMESTAMP"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+        <result property="isDelete" column="is_delete" jdbcType="TINYINT"/>
+    </resultMap>
+
+
+    <sql id="Base_Column_List">
+        `id`,`account`,`password`,`user_name`,`avatar`,`gender`,`profile`,`tags`,`phone`,`email`,
+        `role`,`status`,`create_time`,`edit_time`,`update_time`,`last_login_time`,`last_login_ip`,`is_delete`
+    </sql>
+
+    <select id="selectUserStats" resultType="cn.csl.infrastructure.dao.po.UserStatsPO">
+        SELECT COUNT(*) AS total,
+               COALESCE(SUM(CASE WHEN status = #{activeStatus} THEN 1 ELSE 0 END), 0) AS active,
+               COALESCE(SUM(CASE WHEN status = #{frozenStatus} THEN 1 ELSE 0 END), 0) AS frozen
+        FROM `user`
+        WHERE is_delete = 0
+    </select>
+
+</mapper>

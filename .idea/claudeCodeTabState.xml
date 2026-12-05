@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ClaudeCodeTabState">
+    <option name="tabSessions">
+      <map>
+        <entry key="0">
+          <value>
+            <TabSessionState>
+              <option name="projectPath" value="E:\develop2\bug-stack\walissh-server" />
+              <option name="provider" value="claude" />
+              <option name="model" value="claude-fable-5-2[1m]" />
+              <option name="permissionMode" value="auto" />
+              <option name="reasoningEffort" value="high" />
+              <option name="claudeSupplierId" value="b0378184-a537-4ac6-89ed-fb2f6e10f6ec" />
+              <option name="codexSupplierId" value="__codex_cli_login__" />
+              <option name="ompApprovalMode" value="" />
+              <option name="reviewTargetId" value="724796b2-e40e-4702-8cdc-fb8fe2585b84" />
+            </TabSessionState>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>

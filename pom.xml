@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="UTF-8"?><project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>cn.csl</groupId>
+  <artifactId>walissh-server</artifactId>
+  <version>1.0-SNAPSHOT</version>
+  <packaging>pom</packaging>
+  <name>walissh-server</name>
+  <description>Spring Boot 多模块脚手架：父工程只负责版本管理</description>
+  <properties>
+    <java.version>17</java.version>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.source>17</maven.compiler.source>
+    <maven.compiler.target>17</maven.compiler.target>
+    <project.version>1.0-SNAPSHOT</project.version>
+    <!-- 权限认证 -->
+    <sa-token-version>1.46.0</sa-token-version>
+    <jjwt-version>0.13.0</jjwt-version>
+    <!-- 数据库 -->
+    <mybatis-plus-version>3.5.19</mybatis-plus-version>
+    <druid-version>1.2.28</druid-version>
+    <!-- 缓存和中间件 -->
+    <redisson-version>4.8.0</redisson-version>
+    <!-- 接口文档：Knife4j 4.5.0 及以下只支持 Spring Boot 3 / springdoc 2.x，Boot 4 改用 springdoc 3.x -->
+    <knife4j-version>5.9.1</knife4j-version>
+    <springdoc-version>3.2.1</springdoc-version>
+    <!-- springdoc 3.2.x / swagger-core 3.0 起取消 jakarta 后缀，坐标改为 swagger-annotations -->
+    <swagger-annotations-version>3.0.0</swagger-annotations-version>
+    <!-- 云存储 -->
+    <cos-api-version>5.6.283</cos-api-version>
+    <!-- 工具类 -->
+    <commons-collections4-version>4.6.0</commons-collections4-version>
+    <commons-lang3-version>3.22.0</commons-lang3-version>
+    <hutool-version>5.8.48</hutool-version>
+    <mapstruct-version>1.6.3</mapstruct-version>
+    <!-- AI 类 -->
+    <google-adk-version>1.15.0</google-adk-version>
+    <!-- google-adk-spring-ai 与 google-adk 同版本发布；1.15.0 编译于 Spring AI 2.0.1，运行于 2.1.0 已做二进制兼容核对 -->
+    <google-adk-spring-ai-version>1.15.0</google-adk-spring-ai-version>
+    <!-- Spring AI 2.1.0 对应 Spring Boot 4.2.x / Spring Framework 7.1.x -->
+    <spring-ai-version>2.1.0</spring-ai-version>
+    <spring-ai-agent-utils-version>0.14.0</spring-ai-agent-utils-version>
+    <!-- Spring AI 2.1.0 使用 MCP SDK 2.2.0；google-adk 1.15.0 声明的是 2.0.0，需统一到 2.2.0 -->
+    <mcp-sdk-version>2.2.0</mcp-sdk-version>
+  </properties>
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>4.2.0</version>
+  </parent>
+  <dependencyManagement>
+    <dependencies>
+      <!-- 工程模块 -->
+      <dependency>
+        <groupId>cn.csl</groupId>
+        <artifactId>walissh-server-api</artifactId>
+        <version>1.0-SNAPSHOT</version>
+      </dependency>
+      <dependency>
+        <groupId>cn.csl</groupId>
+        <artifactId>walissh-server-domain</artifactId>
+        <version>1.0-SNAPSHOT</version>
+      </dependency>
+      <dependency>
+        <groupId>cn.csl</groupId>
+        <artifactId>walissh-server-infrastructure</artifactId>
+        <version>1.0-SNAPSHOT</version>
+      </dependency>
+      <dependency>
+        <groupId>cn.csl</groupId>
+        <artifactId>walissh-server-types</artifactId>
+        <version>1.0-SNAPSHOT</version>
+      </dependency>
+      <dependency>
+        <groupId>cn.csl</groupId>
+        <artifactId>walissh-server-trigger</artifactId>
+        <version>1.0-SNAPSHOT</version>
+      </dependency>
+      <!-- ==================== AI 框架 ==================== -->
+      <dependency>
+        <groupId>com.google.adk</groupId>
+        <artifactId>google-adk</artifactId>
+        <version>${google-adk-version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.google.adk</groupId>
+        <artifactId>google-adk-spring-ai</artifactId>
+        <version>${google-adk-spring-ai-version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.springframework.ai</groupId>
+        <artifactId>spring-ai-bom</artifactId>
+        <version>${spring-ai-version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <!-- 统一 MCP SDK 版本，避免 google-adk(2.0.0) 与 spring-ai(2.2.0) 的传递版本冲突 -->
+      <dependency>
+        <groupId>io.modelcontextprotocol.sdk</groupId>
+        <artifactId>mcp-bom</artifactId>
+        <version>${mcp-sdk-version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>org.springaicommunity</groupId>
+        <artifactId>spring-ai-agent-utils-bom</artifactId>
+        <version>${spring-ai-agent-utils-version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <!-- ==================== 权限认证 ==================== -->
+      <dependency>
+        <groupId>cn.dev33</groupId>
+        <artifactId>sa-token-spring-boot4-starter</artifactId>
+        <version>${sa-token-version}</version>
+      </dependency>
+      <dependency>
+        <groupId>cn.dev33</groupId>
+        <artifactId>sa-token-redis-template</artifactId>
+        <version>${sa-token-version}</version>
+      </dependency>
+      <dependency>
+        <groupId>io.jsonwebtoken</groupId>
+        <artifactId>jjwt-api</artifactId>
+        <version>${jjwt-version}</version>
+      </dependency>
+      <dependency>
+        <groupId>io.jsonwebtoken</groupId>
+        <artifactId>jjwt-impl</artifactId>
+        <version>${jjwt-version}</version>
+      </dependency>
+      <dependency>
+        <groupId>io.jsonwebtoken</groupId>
+        <artifactId>jjwt-jackson</artifactId>
+        <version>${jjwt-version}</version>
+      </dependency>
+      <!-- ==================== 数据库 ==================== -->
+      <dependency>
+        <groupId>com.baomidou</groupId>
+        <artifactId>mybatis-plus-spring-boot4-starter</artifactId>
+        <version>${mybatis-plus-version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.baomidou</groupId>
+        <artifactId>mybatis-plus-jsqlparser</artifactId>
+        <version>${mybatis-plus-version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.baomidou</groupId>
+        <artifactId>mybatis-plus-extension</artifactId>
+        <version>${mybatis-plus-version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.baomidou</groupId>
+        <artifactId>mybatis-plus-annotation</artifactId>
+        <version>${mybatis-plus-version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.alibaba</groupId>
+        <artifactId>druid-spring-boot-4-starter</artifactId>
+        <version>${druid-version}</version>
+      </dependency>
+      <!-- ==================== 缓存和中间件 ==================== -->
+      <dependency>
+        <groupId>org.redisson</groupId>
+        <artifactId>redisson</artifactId>
+        <version>${redisson-version}</version>
+      </dependency>
+      <!-- ==================== 接口文档 ==================== -->
+      <dependency>
+        <groupId>com.baizhukui</groupId>
+        <artifactId>knife4j-openapi3-boot4-spring-boot-starter</artifactId>
+        <version>${knife4j-version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.springdoc</groupId>
+        <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+        <version>${springdoc-version}</version>
+      </dependency>
+      <!-- 各模块只使用 @Schema / @Tag / @Operation 注解，避免依赖整个 springdoc -->
+      <dependency>
+        <groupId>io.swagger.core.v3</groupId>
+        <artifactId>swagger-annotations</artifactId>
+        <version>${swagger-annotations-version}</version>
+      </dependency>
+      <!-- ==================== 云存储 ==================== -->
+      <dependency>
+        <groupId>com.qcloud</groupId>
+        <artifactId>cos_api</artifactId>
+        <version>${cos-api-version}</version>
+      </dependency>
+      <!-- ==================== 工具类 ==================== -->
+      <dependency>
+        <groupId>org.apache.commons</groupId>
+        <artifactId>commons-lang3</artifactId>
+        <version>${commons-lang3-version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.commons</groupId>
+        <artifactId>commons-collections4</artifactId>
+        <version>${commons-collections4-version}</version>
+      </dependency>
+      <dependency>
+        <groupId>cn.hutool</groupId>
+        <artifactId>hutool-all</artifactId>
+        <version>${hutool-version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.mapstruct</groupId>
+        <artifactId>mapstruct</artifactId>
+        <version>${mapstruct-version}</version>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+  <!-- 编译期注解处理器配置对所有模块生效；打包插件只在 web 模块启用 -->
+  <build>
+    <plugins>
+      <!-- maven 脚手架 -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-archetype-plugin</artifactId>
+        <version>3.2.0</version>
+        <configuration>
+          <outputDirectory>${project.build.directory}/ai-agent-scaffold-archetype</outputDirectory>
+          <!-- 生成脚手架时把 json 视为需要 Velocity 过滤的文件（spel-extension.json 里要替换 cn.csl）。
+                         注意：该参数名是插件上游的拼写（Extentions），且一旦显式设置就不会再追加默认值，
+                         所以必须把默认扩展名全部列出，否则 .java/.xml 等会变成不过滤。
+                         yml 不在此列表中，保持不过滤，避免 Spring 的 ${...} 占位符被 Velocity 处理。 -->
+          <archetypeFilteredExtentions>java,xml,txt,groovy,cs,mdo,aj,jsp,gsp,vm,html,xhtml,properties,.classpath,.project,json</archetypeFilteredExtentions>
+        </configuration>
+      </plugin>
+      <!-- 注解处理器顺序：lombok -> lombok-mapstruct-binding -> mapstruct-processor
+                 缺少 binding 时 MapStruct 先于 Lombok 执行，会看不到 @Data 生成的 getter/setter -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <configuration>
+          <annotationProcessorPaths>
+            <path>
+              <groupId>org.projectlombok</groupId>
+              <artifactId>lombok</artifactId>
+              <version>${lombok.version}</version>
+            </path>
+            <path>
+              <groupId>org.projectlombok</groupId>
+              <artifactId>lombok-mapstruct-binding</artifactId>
+              <version>0.2.0</version>
+            </path>
+            <path>
+              <groupId>org.mapstruct</groupId>
+              <artifactId>mapstruct-processor</artifactId>
+              <version>${mapstruct-version}</version>
+            </path>
+            <!-- 生成 @ConfigurationProperties 的 IDE 元数据（版本由 Boot parent 管理） -->
+            <path>
+              <groupId>org.springframework.boot</groupId>
+              <artifactId>spring-boot-configuration-processor</artifactId>
+            </path>
+          </annotationProcessorPaths>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>versions-maven-plugin</artifactId>
+        <version>2.7</version>
+      </plugin>
+    </plugins>
+  </build>
+  <profiles>
+    <profile>
+      <id>dev</id>
+      <activation>
+        <activeByDefault>true</activeByDefault>
+      </activation>
+      <properties>
+        <java_jvm>-Xms1G -Xmx1G -server -XX:MaxPermSize=256M -Xss256K -Dspring.profiles.active=test
+                    -XX:+DisableExplicitGC -XX:+UseG1GC -XX:LargePageSizeInBytes=128m -XX:+UseFastAccessorMethods
+                    -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=/export/Logs/ai-agent-scaffold-boot
+                    -Xloggc:/export/Logs/ai-agent-scaffold-boot/gc-ai-agent-scaffold-boot.log -XX:+PrintGCDetails
+                    -XX:+PrintGCDateStamps</java_jvm>
+        <profileActive>dev</profileActive>
+      </properties>
+    </profile>
+    <profile>
+      <id>test</id>
+      <properties>
+        <java_jvm>-Xms1G -Xmx1G -server -XX:MaxPermSize=256M -Xss256K -Dspring.profiles.active=test
+                    -XX:+DisableExplicitGC -XX:+UseG1GC -XX:LargePageSizeInBytes=128m -XX:+UseFastAccessorMethods
+                    -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=/export/Logs/ai-agent-scaffold-boot
+                    -Xloggc:/export/Logs/ai-agent-scaffold-boot/gc-ai-agent-scaffold-boot.log -XX:+PrintGCDetails
+                    -XX:+PrintGCDateStamps</java_jvm>
+        <profileActive>test</profileActive>
+      </properties>
+    </profile>
+    <profile>
+      <id>prod</id>
+      <properties>
+        <java_jvm>-Xms6G -Xmx6G -server -XX:MaxPermSize=256M -Xss256K -Dspring.profiles.active=release
+                    -XX:+DisableExplicitGC -XX:+UseG1GC -XX:LargePageSizeInBytes=128m -XX:+UseFastAccessorMethods
+                    -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=/export/Logs/fq-mall-activity-app
+                    -Xloggc:/export/Logs/ai-agent-scaffold-boot/gc-ai-agent-scaffold-boot.log -XX:+PrintGCDetails
+                    -XX:+PrintGCDateStamps</java_jvm>
+        <profileActive>prod</profileActive>
+      </properties>
+    </profile>
+  </profiles>
+  <modules>
+    <module>walissh-server-api</module>
+    <module>walissh-server-app</module>
+    <module>walissh-server-domain</module>
+    <module>walissh-server-trigger</module>
+    <module>walissh-server-infrastructure</module>
+    <module>walissh-server-types</module>
+  </modules>
+</project>

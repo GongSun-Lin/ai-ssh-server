@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.csl.infrastructure.dao.AdkEventMapper">
+
+    <resultMap id="BaseResultMap" type="cn.csl.infrastructure.dao.po.AdkEventPO">
+            <id property="id" column="id" />
+            <result property="appName" column="app_name" />
+            <result property="userId" column="user_id" />
+            <result property="sessionId" column="session_id" />
+            <result property="eventId" column="event_id" />
+            <result property="eventSeq" column="event_seq" />
+            <result property="invocationId" column="invocation_id" />
+            <result property="author" column="author" />
+            <result property="eventTimestampMs" column="event_timestamp_ms" />
+            <result property="isPartial" column="is_partial" />
+            <result property="createTime" column="create_time" />
+            <result property="eventJson" column="event_json" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,app_name,user_id,session_id,event_id,event_seq,
+        invocation_id,author,event_timestamp_ms,is_partial,create_time,
+        event_json
+    </sql>
+</mapper>

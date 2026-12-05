@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.csl.infrastructure.dao.AdkAppStateMapper">
+
+    <resultMap id="BaseResultMap" type="cn.csl.infrastructure.dao.po.AdkAppStatePO">
+            <id property="appName" column="app_name" />
+            <result property="state" column="state" />
+            <result property="version" column="version" />
+            <result property="createTime" column="create_time" />
+            <result property="updateTime" column="update_time" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        app_name,version,create_time,update_time,state
+    </sql>
+
+    <!--
+        确保状态行存在。空更新（app_name = app_name）让已存在的行直接持有排他锁，
+        避免普通 INSERT 冲突后只持共享锁、再升级为 FOR UPDATE 排他锁时与并发事务死锁。
+    -->
+    <insert id="insertIfAbsent">
+        insert into adk_app_state (app_name, state, version, create_time, update_time)
+        values (#{appName}, '{}', 0, #{now}, #{now})
+        on duplicate key update app_name = app_name
+    </insert>
+</mapper>
