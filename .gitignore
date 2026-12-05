@@ -37,3 +37,6 @@ build/
 
 ### Mac OS ###
 .DS_Store
+/walissh-server-app/src/main/resources/application-dev.yml
+/walissh-server-app/src/main/resources/application-prod.yml
+/walissh-server-app/src/main/resources/application-test.yml
