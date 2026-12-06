@@ -79,16 +79,16 @@ ai:
               tool-mcp-list:
                 # 百度 AppBuilder 的 chatCompletions 工具声明了 model 可选参数，
                 # 但当前 appId 无该模型权限，大模型自动填充会导致 invalid_appId，这里调用前忽略。
-                - ignored-parameters:
-                    - model
-                  sse:
-                    name: baidu-search
-                    base-uri: https://appbuilder.baidu.com
-                    sse-endpoint: /v2/ai_search/mcp
-                    api-key: ${BAIDU_QIANFAN_KEY}
-                    api-key-location: header
-                    authorization-header-name: Authorization
-                    request-timeout: 50000
+#                - ignored-parameters:
+#                    - model
+#                  sse:
+#                    name: baidu-search
+#                    base-uri: https://appbuilder.baidu.com
+#                    sse-endpoint: /v2/ai_search/mcp
+#                    api-key: ${BAIDU_QIANFAN_KEY}
+#                    api-key-location: header
+#                    authorization-header-name: Authorization
+#                    request-timeout: 50000
                 - local:
                     name: myToolCallbackTest
             agents:

@@ -8,6 +8,8 @@
             <TabSessionState>
               <option name="projectPath" value="E:\develop2\bug-stack\walissh-server" />
               <option name="provider" value="claude" />
+              <option name="sessionId" value="d7ac8855-0f17-4172-877c-0f7346b1ffca" />
+              <option name="cwd" value="E:\develop2\bug-stack\walissh-server" />
               <option name="model" value="claude-fable-5-2[1m]" />
               <option name="permissionMode" value="auto" />
               <option name="reasoningEffort" value="high" />

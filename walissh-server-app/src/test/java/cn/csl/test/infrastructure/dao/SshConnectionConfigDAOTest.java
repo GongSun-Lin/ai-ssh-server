@@ -1,7 +1,7 @@
 package cn.csl.test.infrastructure.dao;
 
 import cn.csl.infrastructure.dao.SshConnectionConfigMapper;
-import cn.csl.infrastructure.dao.enums.YesNoEnum;
+import cn.csl.domain.ssh.model.valobj.enums.YesNoEnum;
 import cn.csl.infrastructure.dao.po.SshConnectionConfigPO;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;

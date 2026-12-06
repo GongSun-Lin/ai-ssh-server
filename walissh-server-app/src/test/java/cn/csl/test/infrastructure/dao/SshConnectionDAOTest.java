@@ -1,9 +1,9 @@
 package cn.csl.test.infrastructure.dao;
 
+import cn.csl.domain.ssh.model.valobj.enums.AuthTypeEnum;
+import cn.csl.domain.ssh.model.valobj.enums.SshConnectionStatusEnum;
 import cn.csl.infrastructure.dao.SshConnectionMapper;
-import cn.csl.infrastructure.dao.enums.AuthTypeEnum;
-import cn.csl.infrastructure.dao.enums.SshConnectionStatusEnum;
-import cn.csl.infrastructure.dao.enums.YesNoEnum;
+import cn.csl.domain.ssh.model.valobj.enums.YesNoEnum;
 import cn.csl.infrastructure.dao.po.SshConnectionPO;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;

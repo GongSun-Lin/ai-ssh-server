@@ -1,8 +1,8 @@
 package cn.csl.infrastructure.dao.po;
 
-import cn.csl.infrastructure.dao.enums.AuthTypeEnum;
-import cn.csl.infrastructure.dao.enums.SshConnectionStatusEnum;
-import cn.csl.infrastructure.dao.enums.YesNoEnum;
+import cn.csl.domain.ssh.model.valobj.enums.AuthTypeEnum;
+import cn.csl.domain.ssh.model.valobj.enums.SshConnectionStatusEnum;
+import cn.csl.domain.ssh.model.valobj.enums.YesNoEnum;
 import cn.csl.types.enums.common.DeleteStatusEnum;
 import com.baomidou.mybatisplus.annotation.*;
 import lombok.AllArgsConstructor;
@@ -48,7 +48,7 @@ public class SshConnectionPO implements Serializable {
     /**
      * 端口号
      */
-    private int port;
+    private Integer port;
 
     /**
      * 用户名

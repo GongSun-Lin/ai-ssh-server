@@ -73,7 +73,7 @@ public class GlobalExceptionHandler {
                         .filter(BaseEnum.class::isInstance)
                         .map(enums -> {
                             BaseEnum<?> baseEnum = (BaseEnum<?>) enums;
-                            return String.format("%s||%s", baseEnum.getText(), baseEnum.getValue());
+                            return String.format("|%s", baseEnum.getValue());
                         })
                         .collect(Collectors.joining(", "));
             }

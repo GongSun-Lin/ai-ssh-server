@@ -1,6 +1,6 @@
 package cn.csl.infrastructure.dao.po;
 
-import cn.csl.infrastructure.dao.enums.YesNoEnum;
+import cn.csl.domain.ssh.model.valobj.enums.YesNoEnum;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
@@ -38,12 +38,12 @@ public class SshConnectionConfigPO implements Serializable {
     /**
      * 连接超时时间(秒)
      */
-    private int connectTimeout;
+    private Integer connectTimeout;
 
     /**
      * 保活间隔(秒)
      */
-    private int keepaliveInterval;
+    private Integer keepaliveInterval;
 
     /**
      * 连接后执行的启动命令

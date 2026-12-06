@@ -21,8 +21,6 @@ import java.util.stream.Collectors;
 @JsonDeserialize(using = cn.csl.types.common.BaseEnumDeserializer.class)
 public interface BaseEnum<T> {
 
-    String getText();
-
     T getValue();
 
     // 静态工具方法
@@ -42,20 +40,6 @@ public interface BaseEnum<T> {
     }
 
     /**
-     * 获取枚举的所有 value 列表
-     *
-     * @param enumClass 枚举类
-     * @param <E>       枚举类型
-     * @param <T>       value 类型
-     * @return value 列表
-     */
-    static <E extends Enum<E> & BaseEnum<T>, T> List<String> getTexts(Class<E> enumClass) {
-        return Arrays.stream(enumClass.getEnumConstants())
-                .map(BaseEnum::getText)
-                .collect(Collectors.toList());
-    }
-
-    /**
      * 根据 value 获取枚举
      *
      * @param enumClass 枚举类
@@ -70,26 +54,6 @@ public interface BaseEnum<T> {
         }
         for (E e : enumClass.getEnumConstants()) {
             if (e.getValue().equals(value)) {
-                return e;
-            }
-        }
-        return null;
-    }
-
-    /**
-     * 根据 text 获取枚举
-     *
-     * @param enumClass 枚举类
-     * @param text      文本
-     * @param <E>       枚举类型
-     * @return 枚举实例，未找到返回 null
-     */
-    static <E extends Enum<E> & BaseEnum<?>> E getEnumByText(Class<E> enumClass, String text) {
-        if (ObjectUtils.isEmpty(text)) {
-            return null;
-        }
-        for (E e : enumClass.getEnumConstants()) {
-            if (e.getText().equals(text)) {
                 return e;
             }
         }

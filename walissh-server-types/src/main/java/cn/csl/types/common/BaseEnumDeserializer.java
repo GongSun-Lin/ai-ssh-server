@@ -18,9 +18,9 @@ import java.io.IOException;
  * 通用枚举反序列化器
  * <p>
  * 配合 {@link BaseEnum} 接口上的 {@code @JsonDeserialize(using = BaseEnumDeserializer.class)} 使用，
- * 可让任意 {@link BaseEnum} 子枚举在接收 JSON 入参时，同时支持按 value / text / name() 三种形式还原。
+ * 可让任意 {@link BaseEnum} 子枚举在接收 JSON 入参时，同时支持按 value / name() 两种形式还原。
  * <p>
- * 匹配优先级：value（转字符串比较） > text > 枚举名 name()。
+ * 匹配优先级：value（转字符串比较） > 枚举名 name()。
  * 未匹配时返回 null（与原 {@code @JsonCreator} 行为保持一致），可在 {@link #deserialize} 中改为抛异常以严格校验。
  *
  * @param <T> value 的类型（如 String、Integer）
@@ -65,10 +65,9 @@ public class BaseEnumDeserializer<T> extends JsonDeserializer<BaseEnum<T>> imple
                 continue;
             }
             Object value = e.getValue();
-            String text = e.getText();
             String name = ((Enum<?>) e).name();
             value = value == null ? null : String.valueOf(value);
-            if (input.equals(value) || input.equals(text) || input.equals(name)) {
+            if (input.equals(value) || input.equals(name)) {
                 @SuppressWarnings("unchecked")
                 BaseEnum<T> matchedEnum = (BaseEnum<T>) e;
                 return matchedEnum;
