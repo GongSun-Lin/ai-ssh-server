@@ -37,7 +37,11 @@ public class SshSessionPort implements ISshSessionPort {
      */
     @Override
     public boolean connect(String connectionId, String host, int port, String username, String password, String privateKey) {
-        // 如果已连接，先断开
+        // 已存在活跃会话时直接复用，避免重复建立连接
+        if (isConnected(connectionId)) {
+            log.info("SSH会话已存在，复用连接 connectionId={}", connectionId);
+            return true;
+        }
 
         try {
             Session session = jSch.getSession(username, host, port);

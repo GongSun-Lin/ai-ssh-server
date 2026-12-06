@@ -4,6 +4,7 @@ import cn.csl.domain.ssh.adapter.port.ISshSessionPort;
 import cn.csl.domain.ssh.adapter.repository.ISshConnectionRepository;
 import cn.csl.domain.ssh.model.entity.SshConnectionConfigEntity;
 import cn.csl.domain.ssh.model.entity.SshConnectionEntity;
+import cn.csl.domain.ssh.model.valobj.enums.AuthTypeEnum;
 import cn.csl.domain.ssh.model.valobj.enums.SshConnectionStatusEnum;
 import cn.csl.domain.ssh.model.valobj.enums.YesNoEnum;
 import cn.csl.types.exception.BusinessException;
@@ -49,6 +50,7 @@ public class SshConnectionDomainService implements ISshConnectionDomainService {
         if (StringUtils.isBlank(entity.getUserId())) {
             entity.setUserId("default");
         }
+        clearUnusedCredential(entity);
 
         // 4.保存连接
         sshConnectionRepository.saveConnection(entity);
@@ -80,12 +82,18 @@ public class SshConnectionDomainService implements ISshConnectionDomainService {
             throw new IllegalArgumentException("连接不存在");
         }
 
-        // 3. 密码/私钥留空则保留原值
-        if (StringUtils.isBlank(entity.getPassword())) {
-            entity.setPassword(existing.getPassword());
-        }
-        if (StringUtils.isBlank(entity.getPrivateKey())) {
-            entity.setPrivateKey(existing.getPrivateKey());
+        // 3. 沿用主键，并让密码/私钥留空时保留原值
+        entity.setId(existing.getId());
+        if (entity.getAuthType() == AuthTypeEnum.PRIVATE_KEY) {
+            if (StringUtils.isBlank(entity.getPrivateKey())) {
+                entity.setPrivateKey(existing.getPrivateKey());
+            }
+            entity.setPassword("");
+        } else {
+            if (StringUtils.isBlank(entity.getPassword())) {
+                entity.setPassword(existing.getPassword());
+            }
+            entity.setPrivateKey("");
         }
         // encrypted 保留原值
         if (entity.getEncrypted() == null) {
@@ -209,5 +217,16 @@ public class SshConnectionDomainService implements ISshConnectionDomainService {
     @Override
     public boolean isConnected(String connectionId) {
         return sshSessionPort.isConnected(connectionId);
+    }
+
+    /**
+     * 按认证方式清空另一种无关凭据，避免切换认证方式后仍使用旧凭据。
+     */
+    private void clearUnusedCredential(SshConnectionEntity entity) {
+        if (entity.getAuthType() == AuthTypeEnum.PRIVATE_KEY) {
+            entity.setPassword("");
+        } else {
+            entity.setPrivateKey("");
+        }
     }
 }

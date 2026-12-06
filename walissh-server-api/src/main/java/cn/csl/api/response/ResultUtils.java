@@ -43,6 +43,16 @@ public class ResultUtils {
     /**
      * 成功
      *
+     * @param message
+     * @return
+     */
+    public static <T> BaseResponse<T> successMessage(String message) {
+        return success(ResponseCode.SUCCESS.getCode(), null, message);
+    }
+
+    /**
+     * 成功
+     *
      * @param code
      * @return
      */

@@ -33,6 +33,7 @@ public class WebMvcConfig implements WebMvcConfigurer {
             "/user/register/**",
             "/user/get/login/**",
             "/user/get/captcha/**",
+            "/v1/ssh/**",
             "/common/**", // 枚举字典等公共接口
             // knife4j / swagger 文档资源
             "/doc.html", "/webjars/**", "/v3/api-docs/**",
