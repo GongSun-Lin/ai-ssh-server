@@ -47,20 +47,24 @@ public class SshSessionPort implements ISshSessionPort {
             Session session = jSch.getSession(username, host, port);
             session.setConfig("StrictHostKeyChecking", "no");
             session.setTimeout(30000); // 30秒超时时间
+            session.setConfig("ServerAliveInterval", "30");   // 每30秒发送keep-alive
+            session.setConfig("ServerAliveCountMax", "3");     // 3次无响应才断开
+            session.setTimeout(0); // 不设置socket超时，避免reader线程被误杀
 
-            if (StringUtils.isNotBlank(privateKey)){
+
+            if (StringUtils.isNotBlank(privateKey)) {
                 // 私钥先认证
-                jSch.addIdentity(connectionId,privateKey.getBytes(),null,null);
-            }else if (StringUtils.isNotBlank(password)){
+                jSch.addIdentity(connectionId, privateKey.getBytes(), null, null);
+            } else if (StringUtils.isNotBlank(password)) {
                 // 密码认证
                 session.setPassword(password);
-            }else{
+            } else {
                 log.error("SSH连接失败：未提供认证信息 connectionId={}", connectionId);
                 return false;
             }
 
             session.connect();
-            sessions.put(connectionId,session);
+            sessions.put(connectionId, session);
             log.info("SSH连接成功 connectionId={} host={}:{} user={}", connectionId, host, port, username);
             return true;
         } catch (JSchException e) {

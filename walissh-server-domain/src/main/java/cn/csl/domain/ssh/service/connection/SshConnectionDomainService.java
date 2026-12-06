@@ -1,4 +1,4 @@
-package cn.csl.domain.ssh.service;
+package cn.csl.domain.ssh.service.connection;
 
 import cn.csl.domain.ssh.adapter.port.ISshSessionPort;
 import cn.csl.domain.ssh.adapter.repository.ISshConnectionRepository;
@@ -7,6 +7,7 @@ import cn.csl.domain.ssh.model.entity.SshConnectionEntity;
 import cn.csl.domain.ssh.model.valobj.enums.AuthTypeEnum;
 import cn.csl.domain.ssh.model.valobj.enums.SshConnectionStatusEnum;
 import cn.csl.domain.ssh.model.valobj.enums.YesNoEnum;
+import cn.csl.domain.ssh.service.ISshConnectionDomainService;
 import cn.csl.types.exception.BusinessException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
