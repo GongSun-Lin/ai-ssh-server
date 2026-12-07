@@ -72,3 +72,6 @@ java -jar walissh-server-app/target/ai-agent-scaffold-app.jar
 
 - 接口文档：http://localhost:8101/api/doc.html
 - 健康检查：http://localhost:8101/api/actuator/health
+
+## 6.配置自定义智能体
+- 在 walissh-server-app/src/main/resources/agent/目录下创建自定义智能体配置文件，随后在 application.yml中引用该文件。
