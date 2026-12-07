@@ -28,10 +28,16 @@ public class SshExecuteAdkTool {
     private static final InheritableThreadLocal<String> currentTerminalSession = new InheritableThreadLocal<>();
 
     /**
+     * 当前会话级终端会话ID（由 Controller 设置，优先级低于 ThreadLocal）
+     */
+    private static volatile String sessionTerminalSessionId;
+
+    /**
      * 设置当前线程的终端会话 ID
      */
     public static void setCurrentTerminalSession(String terminalSessionId) {
         currentTerminalSession.set(terminalSessionId);
+        sessionTerminalSessionId = terminalSessionId;
         log.info("[ThreadLocal] 设置终端会话: thread={}, terminalSession={}",
                 Thread.currentThread().getName(), terminalSessionId);
     }
@@ -41,6 +47,7 @@ public class SshExecuteAdkTool {
      */
     public static void clearCurrentTerminalSession() {
         currentTerminalSession.remove();
+        sessionTerminalSessionId = null;
     }
 
     @Annotations.Schema(name = "executeCommand", description = "执行 SSH 命令")
@@ -48,6 +55,10 @@ public class SshExecuteAdkTool {
                                               String command) {
         // 优先从 ThreadLocal 获取，支持异步线程继承
         String terminalSessionId = currentTerminalSession.get();
+        if (StringUtils.isBlank(terminalSessionId)) {
+            terminalSessionId = sessionTerminalSessionId;
+            log.info("[executeCommand] ThreadLocal 为空，回退到会话级变量: terminalSessionId={}", terminalSessionId);
+        }
 
         log.info("[executeCommand] thread={}, terminalSessionId={}, command={}",
                 Thread.currentThread().getName(), terminalSessionId, command);

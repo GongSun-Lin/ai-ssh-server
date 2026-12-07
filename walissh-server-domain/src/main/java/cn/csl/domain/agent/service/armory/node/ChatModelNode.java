@@ -3,6 +3,7 @@ package cn.csl.domain.agent.service.armory.node;
 import cn.csl.domain.agent.model.entity.ArmoryCommandEntity;
 import cn.csl.domain.agent.model.valobj.AiAgentConfigTableVO;
 import cn.csl.domain.agent.model.valobj.AiAgentRegisterVO;
+import cn.csl.domain.agent.model.valobj.enums.ThinkingLevel;
 import cn.csl.domain.agent.service.armory.AbstractArmorySupport;
 import cn.csl.domain.agent.service.armory.factory.DefaultArmoryFactory;
 import com.csl.wrench3.design.framework.tree.StrategyHandler;
@@ -13,6 +14,8 @@ import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.openai.OpenAiChatModel;
 import org.springframework.ai.openai.OpenAiChatOptions;
 import org.springframework.stereotype.Service;
+
+import java.util.Map;
 
 /**
  * @Author 陈世流
@@ -51,6 +54,14 @@ public class ChatModelNode extends AbstractArmorySupport {
         if (dynamicContext.getChatModel() == null) {
             OpenAiChatOptions.Builder optionsBuilder = OpenAiChatOptions.builder()
                     .model(chatModelConfig.getModelName());
+
+        // 思考强度：未配置时沿用服务端默认
+            ThinkingLevel thinkingLevel = chatModelConfig.getThinkingLevel();
+            if (thinkingLevel == ThinkingLevel.DISABLED) {
+                optionsBuilder.extraBody(Map.of("thinking", Map.of("type", "disabled")));
+            } else if (thinkingLevel != null) {
+                optionsBuilder.reasoningEffort(thinkingLevel.getReasoningEffort());
+            }
 
             // 创建会话模型
             ChatModel chatModel = OpenAiChatModel.builder()

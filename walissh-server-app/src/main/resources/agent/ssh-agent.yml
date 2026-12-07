@@ -14,10 +14,11 @@ ai:
               api-key: ${DEEPSEEK_API_KEY}
             chat-model:
               model-name: deepseek-flash
+              thinking-level: low
               tool-adk-list:
-                adk-tool-instance-name: sshExecuteAdkTool
-                tool-names:
-                  - executeCommand
+                - adk-tool-instance-name: sshExecuteAdkTool
+                  tool-names:
+                    - executeCommand
             # 智能体配置
             agents:
               - name: sshOperator

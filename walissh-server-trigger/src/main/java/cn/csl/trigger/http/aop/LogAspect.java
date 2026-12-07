@@ -31,8 +31,8 @@ public class LogAspect {
     /**
      * 拦截所有 Controller 方法。
      * <p>使用 {@code ..} 兼容 trigger.http 下的子包，按 {@code *Controller} 命名约定匹配。</p>
-     */
-    @Around("execution(* cn.csl.trigger.http..*Controller.*(..))")
+     */ //排除 /api/v1/ssh/terminal/read 请求
+    @Around("execution(* cn.csl.trigger.http..*Controller.*(..)) && !execution(* cn.csl.trigger.http..SshTerminalController.readFromTerminal(..))")
     public Object doAround(ProceedingJoinPoint point) throws Throwable {
         // 非 Web 上下文（如内部方法调用）：不记录请求日志，直接放行
         HttpServletRequest httpServletRequest = HttpServletUtils.getCurrentRequest();

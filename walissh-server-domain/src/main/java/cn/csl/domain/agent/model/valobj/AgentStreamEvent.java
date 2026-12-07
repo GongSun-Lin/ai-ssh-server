@@ -51,6 +51,9 @@ public class AgentStreamEvent {
     /** 工具调用参数（是否下发由上层决定） */
     private Map<String, Object> toolArgs;
 
+    /** 工具调用响应 上限 2000 字展示，但不影响完整内容保留数据库 */
+    private String toolResponse;
+
     /** MULTIMODAL 的 MIME 类型 */
     private String mimeType;
 

@@ -93,16 +93,13 @@ public class SshTerminalService implements ISshTerminalService {
             throw new BusinessException("终端会话不存在或已关闭");
         }
 
-        // 2.写入命令
-        terminalSessionPort.write(sessionId, command);
+        // 2.使用 executeCommandAndWait 等待命令执行完成
+        String output = terminalSessionPort.executeCommandAndWait(sessionId, command, 30000);
 
         // 3.更新活跃时间
         entity.touch();
 
-        // 4.读取输出
-        String output = terminalSessionPort.read(sessionId);
         log.debug("命令执行完成 sessionId={} outputLength={}", sessionId, output.length());
-
         return output;
     }
 

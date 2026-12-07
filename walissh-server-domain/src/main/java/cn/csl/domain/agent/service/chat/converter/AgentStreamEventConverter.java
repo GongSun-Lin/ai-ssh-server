@@ -2,6 +2,7 @@ package cn.csl.domain.agent.service.chat.converter;
 
 import cn.csl.domain.agent.model.valobj.AgentStreamEvent;
 import cn.csl.domain.agent.model.valobj.enums.AgentEventType;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.adk.events.Event;
 import com.google.genai.types.*;
 
@@ -13,6 +14,17 @@ import java.util.Map;
  * ADK Event -> 领域流式事件。
  */
 public final class AgentStreamEventConverter {
+
+    /**
+     * 工具响应预览的最大长度。
+     *
+     * <p>工具回包可能是整段搜索结果或文件内容，原样放进领域事件会撑大 SSE 报文，
+     * 也会随历史消息反复传输；这里只保留截断后的预览，完整回包仍随 ADK Event 落库。</p>
+     */
+    private static final int MAX_TOOL_RESPONSE_LENGTH = 2000;
+
+    private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
+
 
     private AgentStreamEventConverter() {
     }
@@ -109,7 +121,10 @@ public final class AgentStreamEventConverter {
                     FunctionResponse response = part.functionResponse().get();
                     builder.toolCallId(response.id().orElse(null))
                             .toolName(response.name().orElse(""));
-                    // 不要把 response.response() 放进领域事件，里面可能是整段搜索结果
+                    // 工具回包可能包含整段搜索结果，只放截断预览；完整内容随 ADK Event 落库
+                    response.response()
+                            .map(AgentStreamEventConverter::toToolResponsePreview)
+                            .ifPresent(builder::toolResponse);
                 }
                 // 图片/文件
                 case MULTIMODAL -> {
@@ -141,6 +156,31 @@ public final class AgentStreamEventConverter {
         }
         return events;
     }
+
+    /**
+     * 工具回包 -> 可下发的预览文本。
+     *
+     * <p>序列化为 JSON 后按 {@link #MAX_TOOL_RESPONSE_LENGTH} 截断，避免大结果进入
+     * SSE 和历史消息；序列化失败时退化为 {@link String#valueOf(Object)}，不影响主流程。</p>
+     */
+    private static String toToolResponsePreview(Map<String, Object> response) {
+        if (response == null || response.isEmpty()) {
+            return null;
+        }
+        String text;
+        try {
+            text = OBJECT_MAPPER.writeValueAsString(response);
+        } catch (Exception e) {
+            text = String.valueOf(response);
+        }
+        if (text == null) {
+            return null;
+        }
+        return text.length() <= MAX_TOOL_RESPONSE_LENGTH
+                ? text
+                : text.substring(0, MAX_TOOL_RESPONSE_LENGTH) + "...";
+    }
+
 
     private static boolean isThought(Part part) {
         return part.thought().orElse(false);

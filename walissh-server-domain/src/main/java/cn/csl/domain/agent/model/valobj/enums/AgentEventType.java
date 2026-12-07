@@ -16,7 +16,9 @@ public enum AgentEventType {
     CODE("code"), // 代码执行
     ERROR("error"),
     DONE("done"),
-    EMPTY("empty");
+    EMPTY("empty"),
+    HEARTBEAT("heartbeat");
+
 
     @JsonValue
     private final String code;
