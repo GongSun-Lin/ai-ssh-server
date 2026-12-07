@@ -29,6 +29,13 @@ public class ChatRequest {
      */
     @Schema(description = "消息")
     private String message;
+
+    /**
+     * SSH 终端会话 ID（用于智能体执行命令）
+     * 如果未指定，系统将尝试从会话绑定中获取
+     */
+    private String terminalSessionId;
+
     /**
      * 文件列表（先调用 /file/upload 上传，再携带返回地址发起对话）
      */

@@ -3,15 +3,12 @@ package cn.csl.test.domain.agent;
 import cn.csl.domain.agent.model.entity.ChatCommandEntity;
 import cn.csl.domain.agent.service.IChatService;
 import cn.csl.types.utils.GsonUtils;
-import com.google.adk.events.Event;
-import io.reactivex.rxjava3.core.Flowable;
+import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.util.MimeTypeUtils;
-
-import jakarta.annotation.Resource;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
 import java.io.IOException;
@@ -88,7 +85,7 @@ public class ChatServiceTest {
                 .build();
 
         SseEmitter emitter = new SseEmitter(3 * 60 * 1000L);
-       chatService.handleMessageStream(chatCommandEntity);
+        chatService.handleMessageStream(chatCommandEntity);
 //        eventFlowable.subscribe(event -> log.info("测试结果:{}", GsonUtils.toJson(event.stringifyContent())));
     }
 }

@@ -119,6 +119,11 @@ public class AiAgentConfigTableVO {
             private List<ToolSkills> toolSkillsList;
 
             /**
+             * 工具 ADK 配置列表
+             */
+            private List<ToolAdk> toolAdkList;
+
+            /**
              * 其他工具配置
              */
             private OtherTool otherTool;
@@ -129,7 +134,7 @@ public class AiAgentConfigTableVO {
             private Rag rag;
 
             /**
-             * 工具MCP配置
+             * 工具 MCP 配置
              */
             @Data
             public static class ToolMcp {
@@ -260,6 +265,21 @@ public class AiAgentConfigTableVO {
                  */
                 private String path;
 
+            }
+
+            /**
+             * Tool ADK 配置，谷歌原生工具。
+             */
+            @Data
+            public static class ToolAdk {
+                /**
+                 * 工具实例 Bean 名称，默认为工具名称
+                 */
+                private String adkToolInstanceName;
+                /**
+                 * 工具名称列表
+                 */
+                private List<String> toolNames;
             }
 
             /**

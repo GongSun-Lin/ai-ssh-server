@@ -44,6 +44,12 @@ public class ChatCommandEntity {
     private List<Content.InlineData> inlineDatas;
 
     /**
+     * SSH 终端会话 ID（用于智能体执行命令）
+     * 如果未指定，系统将尝试从会话绑定中获取
+     */
+    private String terminalSessionId;
+
+    /**
      * 内容
      *
      */
@@ -104,12 +110,13 @@ public class ChatCommandEntity {
      * @param message
      * @return
      */
-    public static ChatCommandEntity buildChatCommand(String agentId, String userId, String message, List<Content.File> files, List<Content.InlineData> inlineDatas) {
+    public static ChatCommandEntity buildChatCommand(String agentId, String userId, String sessionId, String message, List<Content.File> files, List<Content.InlineData> inlineDatas) {
         List<Content.Text> texts = new ArrayList<>();
         texts.add(new Content.Text(message));
         return ChatCommandEntity.builder()
                 .agentId(agentId)
                 .userId(userId)
+                .sessionId(sessionId)
                 .texts(texts)
                 .files(files)
                 .inlineDatas(inlineDatas)

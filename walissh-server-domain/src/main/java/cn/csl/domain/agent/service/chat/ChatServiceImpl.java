@@ -9,6 +9,7 @@ import cn.csl.domain.agent.model.valobj.AiAgentRegisterVO;
 import cn.csl.domain.agent.model.valobj.enums.AgentEventType;
 import cn.csl.domain.agent.service.IChatService;
 import cn.csl.domain.agent.service.armory.factory.DefaultArmoryFactory;
+import cn.csl.domain.agent.service.armory.matter.tools.SshExecuteAdkTool;
 import cn.csl.domain.agent.service.chat.converter.AgentStreamEventConverter;
 import cn.csl.domain.agent.service.runtime.AgentRunnerService;
 import cn.csl.types.enums.common.ResponseCode;
@@ -168,6 +169,11 @@ public class ChatServiceImpl implements IChatService {
     @Override
     public List<String> handleMessage(ChatCommandEntity chatCommandEntity) {
         List<String> outputs = new ArrayList<>();
+        String terminalSessionId = chatCommandEntity.getTerminalSessionId();
+        if (StringUtils.isNotBlank(terminalSessionId)) {
+            log.info("设置终端会话ID：{}", terminalSessionId);
+            SshExecuteAdkTool.setCurrentTerminalSession(terminalSessionId);
+        }
         // 阻塞收集流式结果
         runChat(chatCommandEntity, RunConfig.builder()
                 .streamingMode(RunConfig.StreamingMode.NONE)
@@ -189,8 +195,14 @@ public class ChatServiceImpl implements IChatService {
      */
     @Override
     public Flowable<AgentStreamEvent> handleMessageStream(ChatCommandEntity chatCommandEntity) {
+        String terminalSessionId = chatCommandEntity.getTerminalSessionId();
         AtomicBoolean sawPartialText = new AtomicBoolean(false);
         AtomicBoolean sawPartialThought = new AtomicBoolean(false);
+        if (StringUtils.isNotBlank(terminalSessionId)) {
+            log.info("设置终端会话ID：{}", terminalSessionId);
+            SshExecuteAdkTool.setCurrentTerminalSession(terminalSessionId);
+        }
+
         return runChat(chatCommandEntity, RunConfig.builder()
                 .streamingMode(RunConfig.StreamingMode.SSE)
                 .build())
