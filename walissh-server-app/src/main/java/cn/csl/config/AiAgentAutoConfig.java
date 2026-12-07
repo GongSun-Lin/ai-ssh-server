@@ -14,6 +14,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.regex.Pattern;
 
 /**
  * @Author 陈世流
@@ -28,6 +29,11 @@ public class AiAgentAutoConfig implements ApplicationListener<ApplicationReadyEv
     private final AiAgentAutoConfigProperties properties;
     private final IArmoryService armoryService;
     private final AtomicBoolean initialized = new AtomicBoolean(false);
+    /**
+     * 日志脱敏：apiKey / secret / token / password 等字段值一律打码
+     */
+    private static final Pattern SECRET_PATTERN = Pattern.compile(
+            "(?i)(\"(?:apiKey|api_key|apiSecret|secretKey|accessKey|token|password)\"\\s*:\\s*\")[^\"]+(\")");
 
 
     /**
@@ -42,11 +48,17 @@ public class AiAgentAutoConfig implements ApplicationListener<ApplicationReadyEv
             return;
         }
         try {
-            log.info("Ai Agent 智能体装配 {}", GsonUtils.toJson(properties.getTables().values()));
+            log.info("Ai Agent 智能体装配 {}", maskSecrets(GsonUtils.toJson(properties.getTables().values())));
             armoryService.acceptArmoryAgents(new ArrayList<>(properties.getTables().values()));
         } catch (Exception e) {
             throw new BusinessException("AI Agent 智能体装配失败", e);
         }
     }
 
+    private static String maskSecrets(String json) {
+        if (json == null) {
+            return null;
+        }
+        return SECRET_PATTERN.matcher(json).replaceAll("$1******$2");
+    }
 }

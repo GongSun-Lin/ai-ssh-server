@@ -35,7 +35,6 @@ data/
 *.log
 ### VS Code ###
 .vscode/
-
 ### Mac OS ###
 .DS_Store
 /walissh-server-app/src/main/resources/application-dev.yml
